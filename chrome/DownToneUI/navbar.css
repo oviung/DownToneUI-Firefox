@@ -7,10 +7,11 @@
 
 /* Private Mode indicator */
 :root[privatebrowsingmode="temporary"] {
+  * { --toolbar-field-border-color-focus: none !important; }
   .private-browsing-indicator-with-label { display: none; }
   #PanelUI-menu-button { list-style-image: url("chrome://global/skin/icons/indicator-private-browsing.svg") !important; }
   #urlbar { border-radius: var(--dtui-theme-border-radius) !important; }
-  #urlbar[open] { border: var(--dtui-theme-border-width) solid rgba(128, 0, 215, 0.7) !important; }
+  #urlbar[open] { border-radius: var(--dtui-theme-border-radius) var(--dtui-theme-border-radius) 0px 0px !important; }
+  #urlbar[open], .urlbarView-background { outline: var(--dtui-theme-border-width) solid rgba(128, 0, 215, 0.7) !important; }
   #urlbar:not([open]) { outline: var(--dtui-theme-border-width) solid rgba(128, 0, 215, 0.7) !important; }
-  #urlbar-background { outline: none !important; }
 }

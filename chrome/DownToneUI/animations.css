@@ -1,5 +1,5 @@
 /* URLbar extend animation */
-#urlbar[breakout-extend] {
+#urlbar[open] .urlbarView-background, #urlbar-results {
   transform-origin: top;
   animation: urlbar-animation var(--dtui-urlbar-animation-speed) ease-out !important;
 }

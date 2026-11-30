@@ -2,7 +2,10 @@
  * Bookmarks bar autohide
  * ========================================================================= */
 
-#navigator-toolbox { --browser-area-z-index-toolbox: 4 !important; }
+#navigator-toolbox {
+  --browser-area-z-index-toolbox: 4 !important;
+  overflow: visible !important;
+}
 #nav-bar { z-index: 2 !important; }
 #PersonalToolbar { z-index: 1 !important; }
 
