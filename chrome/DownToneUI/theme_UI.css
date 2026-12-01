@@ -22,6 +22,9 @@
   --button-text-color: rgb(var(--dtui-theme-text-color)) !important;
   --border-color-deemphasized: var(--dtui-theme-border-color) !important;
   --border-color-interactive: rgb(var(--dtui-theme-accent-color)) !important;
+  --border-color-interactive-hover: rgb(var(--dtui-theme-accent-color)) !important;
+  --border-color-interactive-active: rgb(var(--dtui-theme-accent-color)) !important;
+  --border-color-interactive-disabled: rgba(var(--dtui-theme-accent-color), var(--dtui-theme-accent-low-alpha)) !important;
   --background-color-canvas: rgb(var(--dtui-theme-main-color)) !important;
   --background-color-box: rgb(var(--dtui-theme-secondary-color)) !important;
   --toolbar-field-background-color: rgb(var(--dtui-theme-secondary-color)) !important;
@@ -51,6 +54,7 @@
   --link-color-visited: var(--dtui-theme-accent-high-contrast) !important;
   --input-border-color: var(--dtui-theme-border-color) !important;
   --attention-dot-color: var(--dtui-theme-accent-high-contrast) !important;
+  --text-color-accent-primary-selected: rgb(var(--dtui-theme-text-color)) !important;
   --border-radius-xlarge: var(--dtui-theme-border-radius) !important;
   --border-radius-large: var(--dtui-theme-border-radius) !important;
   --border-radius-medium: calc(var(--dtui-theme-border-radius) * 0.9) !important;
@@ -231,7 +235,7 @@ button#viewButton[open], box[role="button"]:active, hbox[role="button"]:active, 
 #statuspanel-label, #downloads-button, #vertical-pinned-tabs-container-separator {
   color: var(--dtui-theme-accent-high-contrast) !important;
 }
-.findbar-find-previous, .findbar-find-next, .findbar-closebutton {
+#userContext-icons, .findbar-find-previous, .findbar-find-next, .findbar-closebutton {
   border-radius: var(--dtui-theme-border-radius) !important;
 }
 .autoscroller { opacity: 0 !important; }

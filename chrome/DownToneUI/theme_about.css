@@ -3,20 +3,21 @@
  * ========================================================================= */
 
 @-moz-document
-url-prefix("about:about"),     url-prefix("about:addons"),      url-prefix("about:buildconfig"),
-url-prefix("about:cache"),     url-prefix("about:compat"),      url-prefix("about:certificate"),
-url-prefix("about:config"),    url-prefix("about:crashes"),     url-prefix("about:deleteprofile"),
-url-prefix("about:debugging"), url-prefix("about:downloads"),   url-prefix("about:editprofile"),
-url-prefix("about:home"),      url-prefix("about:license"),     url-prefix("about:loginsimportreport"),
-url-prefix("about:logins"),    url-prefix("about:logging"),     url-prefix("about:networking"),
-url-prefix("about:memory"),    url-prefix("about:newprofile"),  url-prefix("about:preferences"),
-url-prefix("about:policies"),  url-prefix("about:newtab"),      url-prefix("about:privatebrowsing"),
-url-prefix("about:processes"), url-prefix("about:profiles"),    url-prefix("about:protections"),
-url-prefix("about:profiling"), url-prefix("about:keyboard"),    url-prefix("about:serviceworkers"),
-url-prefix("about:robots"),    url-prefix("about:studies"),     url-prefix("about:support"),
-url-prefix("about:sync-log"),  url-prefix("about:telemetry"),   url-prefix("about:url-classifier"),
-url-prefix("about:unloads"),   url-prefix("about:webauthn"),    url-prefix("about:webrtc"),
-url-prefix("about:welcome"),   url-prefix("about:third-party"), url-prefix("about:windows-messages"),
+url-prefix("about:about"),     url-prefix("about:addons"),     url-prefix("about:buildconfig"),
+url-prefix("about:cache"),     url-prefix("about:compat"),     url-prefix("about:certificate"),
+url-prefix("about:config"),    url-prefix("about:crashes"),    url-prefix("about:deleteprofile"),
+url-prefix("about:debugging"), url-prefix("about:downloads"),  url-prefix("about:editprofile"),
+url-prefix("about:home"),      url-prefix("about:license"),    url-prefix("about:loginsimportreport"),
+url-prefix("about:logins"),    url-prefix("about:logging"),    url-prefix("about:networking"),
+url-prefix("about:memory"),    url-prefix("about:newprofile"), url-prefix("about:windows-messages"),
+url-prefix("about:newtab"),    url-prefix("about:policies"),   url-prefix("about:preferences"),
+url-prefix("about:processes"), url-prefix("about:profiles"),   url-prefix("about:privatebrowsing"),
+url-prefix("about:keyboard"),  url-prefix("about:profiling"),  url-prefix("about:protections"),
+url-prefix("about:robots"),    url-prefix("about:studies"),    url-prefix("about:serviceworkers"),
+url-prefix("about:support"),   url-prefix("about:sync-log"),   url-prefix("about:firefoxview"),
+url-prefix("about:unloads"),   url-prefix("about:webauthn"),   url-prefix("about:url-classifier"),
+url-prefix("about:webrtc"),    url-prefix("about:welcome"),    url-prefix("about:third-party"),
+url-prefix("about:pdf"),       url-prefix("about:telemetry"),  url-prefix("about:translations"),
 url-prefix("chrome:") {{}
   * {
     /* Common with userChrome.css */
@@ -37,6 +38,9 @@ url-prefix("chrome:") {{}
     --button-text-color: rgb(var(--dtui-theme-text-color)) !important;
     --border-color-deemphasized: var(--dtui-theme-border-color) !important;
     --border-color-interactive: rgb(var(--dtui-theme-accent-color)) !important;
+    --border-color-interactive-hover: rgb(var(--dtui-theme-accent-color)) !important;
+    --border-color-interactive-active: rgb(var(--dtui-theme-accent-color)) !important;
+    --border-color-interactive-disabled: rgba(var(--dtui-theme-accent-color), var(--dtui-theme-accent-low-alpha)) !important;
     --background-color-canvas: rgb(var(--dtui-theme-main-color)) !important;
     --background-color-box: rgb(var(--dtui-theme-secondary-color)) !important;
     --toolbar-field-background-color: rgb(var(--dtui-theme-secondary-color)) !important;
@@ -66,6 +70,7 @@ url-prefix("chrome:") {{}
     --link-color-visited: var(--dtui-theme-accent-high-contrast) !important;
     --input-border-color: var(--dtui-theme-border-color) !important;
     --attention-dot-color: var(--dtui-theme-accent-high-contrast) !important;
+    --text-color-accent-primary-selected: rgb(var(--dtui-theme-text-color)) !important;
     --border-radius-xlarge: var(--dtui-theme-border-radius) !important;
     --border-radius-large: var(--dtui-theme-border-radius) !important;
     --border-radius-medium: calc(var(--dtui-theme-border-radius) * 0.9) !important;
@@ -113,22 +118,20 @@ url-prefix("chrome:") {{}
     --visual-picker-item-border-radius: var(--dtui-theme-border-radius) !important;
     --box-border: none !important;
     --prefs-table-border: none !important;
+    --page-nav-border-color: var(--dtui-theme-border-color) !important;
     --card-outline-color: rgb(var(--dtui-theme-secondary-color)) !important;
     --card-shadow: none !important;
     --card-shadow-hover: var(--dtui-theme-shadow), 0 0 0 5px rgba(var(--dtui-theme-accent-color), var(--dtui-theme-accent-low-alpha)) !important;
   }
 
   /* Shadows */
-  panel-list, #categories, login-list.initialized, #sidebar, .sidebar, .navigation, .customize-menu,
-  #toolbar, .wallpaper-list, .topsite-form {
+  moz-page-nav, panel-list, login-list.initialized, #categories, .customize-menu, #toolbar, .wallpaper-list, .topsite-form {
     box-shadow: var(--dtui-theme-shadow) !important;
   }
-  #categories { margin-left: 0px !important; }
-  #categories > *, .page-nav-heading-wrapper {
+  moz-page-nav {
+    margin-left: 0px !important;
     padding-left: 20px !important;
-    box-sizing: border-box !important;
   }
-  #sidebar, .navigation { z-index: 99 !important; }
   button.cancel, button.done { box-shadow: none !important; }
 
   /* Borders */
@@ -139,14 +142,25 @@ url-prefix("chrome:") {{}
   .default-input:focus, input[type="search"]:focus {
     outline: var(--focus-outline-width) solid var(--focus-outline-color) !important;
   }
-  button, moz-box-button, moz-box-item, moz-box-link, panel-list, richlistitem, menulist, menuitem, arrowscrollbox, input, select, a,
-  .default-input, .card, .sidebar * {
+  button, moz-box-button, moz-box-item, moz-box-link, panel-list, richlistitem, menulist, menuitem, arrowscrollbox,
+  input, select, a, .default-input, .card, .sidebar * {
     border-radius: var(--dtui-theme-border-radius) !important;
   }
   moz-box-button { border: 1px solid rgb(var(--dtui-theme-accent-color)) !important; }
   .button { border-radius: calc(var(--dtui-theme-border-radius) - var(--dtui-theme-border-width)) !important; }
   .tab-button[selected] { border-top-color: rgb(var(--dtui-theme-accent-color)) !important; }
   #picker-item[checked] { --visual-picker-item-border-color: var(--dtui-theme-accent-high-contrast) !important; }
+
+  /* Sidebars */
+  button[role="tab"][aria-selected="false"]:hover, .category {
+    background-color: rgb(var(--dtui-theme-main-color)) !important;
+    border-left: 5px solid rgba(var(--dtui-theme-accent-color), var(--dtui-theme-accent-low-alpha)) !important;
+  }
+  button[role="tab"][aria-selected="true"], .category {
+    background-color: rgb(var(--dtui-theme-secondary-color)) !important;
+    border-left: 5px solid rgb(var(--dtui-theme-accent-color)) !important;
+  }
+  div#categories { margin: 0 !important; }
 
   /* Specific elements styling */
   body, dialog, login-list.initialized, .category-subsection, .meta.text-deemphasized, .app, .customize-menu,
@@ -161,7 +175,7 @@ url-prefix("chrome:") {{}
     color: rgb(var(--dtui-theme-text-color)) !important;
   }
   .primary-button, .close-button, .selector, button.cancel, button.done, .top-site-outer:hover,
-  .weatherInfoLink:hover, .weatherButtonContextMenuWrapper:hover {
+  .weatherInfoLink:hover, .weatherButtonContextMenuWrapper:hover, #dropzone:hover {
     background-color: rgba(var(--dtui-theme-accent-color), var(--dtui-theme-accent-low-alpha)) !important;
   }
   .default-button:hover, .primary-button:hover, .close-button:hover, button.cancel:hover, button.done:hover,
@@ -172,22 +186,13 @@ url-prefix("chrome:") {{}
   .semi-transparent:active {
     background-color: rgb(var(--dtui-theme-accent-color)) !important;
   }
+  listheader, richlistbox, .nav-separator, .separator, #downloadsListBox {
+    border-color: var(--dtui-theme-separator-color) !important;
+  }
   .semi-transparent:not(:hover) { background-color: transparent !important; }
-  a[target], .enable-custom-image-input { color: var(--dtui-theme-accent-high-contrast) !important; }
   .toggle-button[aria-pressed="true"] { background-color: var(--dtui-theme-accent-high-contrast) !important; }
-  listheader, richlistbox, .nav-separator, #downloadsListBox { border-color: var(--dtui-theme-separator-color) !important; }
+  a[target], .enable-custom-image-input { color: var(--dtui-theme-accent-high-contrast) !important; }
   .danger-button { color: rgb(var(--dtui-theme-main-color)) !important; }
   .weatherCard:not(:hover) .weatherButtonContextMenuWrapper { opacity: 0 !important; }
   .logo-and-wordmark, .info-border { display: none !important; }
-
-  /* Sidebars */
-  button[role="tab"][aria-selected="false"]:hover {
-    background-color: rgb(var(--dtui-theme-main-color)) !important;
-    border-left: 5px solid rgba(var(--dtui-theme-accent-color), var(--dtui-theme-accent-low-alpha)) !important;
-  }
-  button[role="tab"][aria-selected="true"] {
-    background-color: rgb(var(--dtui-theme-secondary-color)) !important;
-    border-left: 5px solid rgb(var(--dtui-theme-accent-color)) !important;
-  }
-  div#categories { margin: 0 !important; }
 }
