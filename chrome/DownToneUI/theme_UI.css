@@ -3,7 +3,7 @@
  * NOTE: For better consistency, set built-in theme to "Dark"
  * ========================================================================= */
 
-* {
+:root {
   /* Common with userContent.css */
   color-scheme: var(--dtui-theme-color-scheme) !important;
   --text-color: rgb(var(--dtui-theme-text-color)) !important;
@@ -122,6 +122,9 @@
   --chrome-content-separator-color: rgb(var(--dtui-theme-main-color)) !important;
   --download-progress-fill-color: var(--dtui-theme-accent-high-contrast) !important;
   --urlbar-background-box-shadow-open: none !important;
+  --content-area-shadow: none !important;
+  --tab-selected-shadow: none !important;
+  --tab-shadow-max-size: 0px !important;
   --urlbar-input-container-outline-open-focused: none !important;
 }
 
@@ -130,11 +133,6 @@ slot:not(.nested), findbar, .menupopup-arrowscrollbox, .dialogBox, #customizatio
 #urlbar[open], .urlbarView-background, #statuspanel-label, #sidebar, #sidebar-main, #sidebar-header, #navigator-toolbox {
   --panel-shadow-margin: var(--dtui-theme-shadow-margin) !important;
   box-shadow: var(--dtui-theme-shadow) !important;
-}
-:root {
-  --content-area-shadow: none !important;
-  --tab-selected-shadow: none !important;
-  --tab-shadow-max-size: 0px !important;
 }
 #urlbar-background { box-shadow: none !important; }
 #navigator-toolbox { --browser-area-z-index-toolbox: 4 !important; }
@@ -197,9 +195,14 @@ button[aria-label="Mute tab"], button[aria-label="Unmute tab"], button[aria-labe
 }
 
 /* Specific elements styling */
-menuitem:hover, menuitem:where([_moz-menuactive]:not([disabled])), menu:where([_moz-menuactive]:not([disabled])) {
-  background-color: rgba(var(--dtui-theme-accent-color), var(--dtui-theme-accent-mid-alpha)) !important;
-  color: rgb(var(--dtui-theme-text-color)) !important;
+menupopup:not(#ContentSelectDropdownPopup) {
+  menuitem:hover, menuitem:where([_moz-menuactive]:not([disabled])), menu:where([_moz-menuactive]:not([disabled])) {
+    background-color: rgba(var(--dtui-theme-accent-color), var(--dtui-theme-accent-mid-alpha)) !important;
+    color: rgb(var(--dtui-theme-text-color)) !important;
+  }
+  menuitem, menu {
+    color: rgb(var(--dtui-theme-text-color)) !important;
+  }
 }
 .sidebar-panel, #PersonalToolbar, #password-notification, #report-broken-site-popup-mainView, fieldset #inputs,
 #moz-card-details, .tabbrowser-tab:not(:hover):not([selected], [multiselected]) .tab-background {
