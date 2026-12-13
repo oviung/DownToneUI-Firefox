@@ -22,6 +22,8 @@ url-prefix("chrome:") {{}
   * {
     /* Common with userChrome.css */
     color-scheme: var(--dtui-theme-color-scheme) !important;
+    --background-color-canvas: rgb(var(--dtui-theme-main-color)) !important;
+    --background-color-box: rgb(var(--dtui-theme-secondary-color)) !important;
     --text-color: rgb(var(--dtui-theme-text-color)) !important;
     --focus-outline-color: rgba(var(--dtui-theme-accent-color), var(--dtui-theme-accent-low-alpha)) !important;
     --focus-outline-width: var(--dtui-theme-border-width) !important;
@@ -41,14 +43,13 @@ url-prefix("chrome:") {{}
     --border-color-interactive-hover: rgb(var(--dtui-theme-accent-color)) !important;
     --border-color-interactive-active: rgb(var(--dtui-theme-accent-color)) !important;
     --border-color-interactive-disabled: rgba(var(--dtui-theme-accent-color), var(--dtui-theme-accent-low-alpha)) !important;
-    --background-color-canvas: rgb(var(--dtui-theme-main-color)) !important;
-    --background-color-box: rgb(var(--dtui-theme-secondary-color)) !important;
     --toolbar-field-background-color: rgb(var(--dtui-theme-secondary-color)) !important;
+    --toolbar-field-background-color-focus: rgb(var(--dtui-theme-secondary-color)) !important;
     --toolbar-field-color: rgb(var(--dtui-theme-text-color)) !important;
+    --toolbar-field-text-color: rgb(var(--dtui-theme-text-color)) !important;
     --toolbar-field-border-color: rgba(0, 0, 0, 0) !important;
+    --toolbar-field-border-color-focus: var(--focus-outline-color) !important;
     --toolbar-field-focus-background-color: rgb(var(--dtui-theme-secondary-color)) !important;
-    --toolbar-field-focus-color: rgb(var(--dtui-theme-text-color)) !important;
-    --toolbar-field-focus-border-color: var(--focus-outline-color) !important;
     --in-content-page-background: rgb(var(--dtui-theme-main-color)) !important;
     --in-content-page-color: rgb(var(--dtui-theme-text-color)) !important;
     --in-content-button-text-color-hover: rgb(var(--dtui-theme-text-color)) !important;
@@ -112,6 +113,8 @@ url-prefix("chrome:") {{}
     --table-header-text-color: rgb(var(--dtui-theme-text-color)) !important;
     --table-background-color: rgb(var(--dtui-theme-secondary-color)) !important;
     --table-border-color: var(--dtui-theme-separator-color) !important;
+    --toolbar-field-focus-color: rgb(var(--dtui-theme-text-color)) !important;
+    --toolbar-field-focus-border-color: var(--focus-outline-color) !important;
     --codec-bg-header: rgba(var(--dtui-theme-accent-color), var(--dtui-theme-accent-low-alpha)) !important;
     --select-border-color-hover: rgb(var(--dtui-theme-accent-color)) !important;
     --select-border-color-disabled: rgba(var(--dtui-theme-text-color), var(--dtui-theme-text-mid-alpha)) !important;
