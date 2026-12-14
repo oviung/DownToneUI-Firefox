@@ -38,6 +38,7 @@ url-prefix("chrome:") {{}
     --button-background-color-primary-disabled: rgba(var(--dtui-theme-accent-color), var(--dtui-theme-accent-low-alpha)) !important;
     --button-text-color-primary: rgb(var(--dtui-theme-text-color)) !important;
     --button-text-color: rgb(var(--dtui-theme-text-color)) !important;
+    --button-border-color: rgb(var(--dtui-theme-accent-color)) !important;
     --border-color-deemphasized: var(--dtui-theme-border-color) !important;
     --border-color-interactive: rgb(var(--dtui-theme-accent-color)) !important;
     --border-color-interactive-hover: rgb(var(--dtui-theme-accent-color)) !important;

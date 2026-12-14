@@ -8,7 +8,6 @@
   --background-color-canvas: rgb(var(--dtui-theme-main-color)) !important;
   --background-color-box: rgb(var(--dtui-theme-secondary-color)) !important;
 }
-
 :root {
   color-scheme: var(--dtui-theme-color-scheme) !important;
   --text-color: rgb(var(--dtui-theme-text-color)) !important;
@@ -25,6 +24,7 @@
   --button-background-color-primary-disabled: rgba(var(--dtui-theme-accent-color), var(--dtui-theme-accent-low-alpha)) !important;
   --button-text-color-primary: rgb(var(--dtui-theme-text-color)) !important;
   --button-text-color: rgb(var(--dtui-theme-text-color)) !important;
+  --button-border-color: rgb(var(--dtui-theme-accent-color)) !important;
   --border-color-deemphasized: var(--dtui-theme-border-color) !important;
   --border-color-interactive: rgb(var(--dtui-theme-accent-color)) !important;
   --border-color-interactive-hover: rgb(var(--dtui-theme-accent-color)) !important;
@@ -67,8 +67,17 @@
   --input-search-border-radius: var(--dtui-theme-border-radius) !important;
   --default-focusring: none !important;
   /*--border-width: var(--dtui-theme-border-width) !important;*/ /* This breaks #moz-toggle-button */
+}
 
-  /* Unique to userChrome.css */
+/* Unique to userChrome.css */
+* {
+  --panel-background-color: rgb(var(--dtui-theme-secondary-color)) !important;
+  --panel-text-color: rgb(var(--dtui-theme-text-color)) !important;
+  --panel-border-color: var(--dtui-theme-border-color) !important;
+  --panel-menuitem-border-radius: var(--border-radius-xlarge) !important;
+  --panel-separator-color: var(--dtui-theme-separator-color) !important;
+}
+:root {
   --toolbar-color-scheme: var(--dtui-theme-color-scheme) !important;
   --tab-selected-color-scheme: var(--dtui-theme-color-scheme) !important;
   --lwt-accent-color: rgb(var(--dtui-theme-main-color)) !important;
@@ -107,11 +116,6 @@
   --urlbarview-text-color-action: rgb(var(--dtui-theme-text-color)) !important;
   --urlbarview-text-color-selected: rgb(var(--dtui-theme-text-color)) !important;
   --urlbarview-separator-color: rgba(0, 0, 0, 0) !important;
-  --panel-background-color: rgb(var(--dtui-theme-secondary-color)) !important;
-  --panel-text-color: rgb(var(--dtui-theme-text-color)) !important;
-  --panel-border-color: var(--dtui-theme-border-color) !important;
-  --panel-menuitem-border-radius: var(--border-radius-xlarge) !important;
-  --panel-separator-color: var(--dtui-theme-separator-color) !important;
   --sidebar-background-color: rgb(var(--dtui-theme-main-color)) !important;
   --sidebar-box-background: rgb(var(--dtui-theme-secondary-color)) !important;
   --sidebar-text-color: rgb(var(--dtui-theme-text-color)) !important;
